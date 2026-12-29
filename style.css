@@ -122,7 +122,7 @@ figcaption{padding-top:9px;font-size:.93rem;color:#b9b9b4}
 
 .full-talk{margin-top:clamp(56px,7vw,100px)}
 .full-talk iframe{display:block;width:100%;aspect-ratio:16/9;margin-top:32px;border:0;background:#111}
-.quoted{background:var(--accent);color:var(--ink)}
+.quoted{background:#fff;color:var(--ink)}
 .quoted blockquote{font-size:clamp(1.25rem,1.9vw,1.7rem);line-height:1.38;font-weight:600;max-width:34ch}
 .quoted figcaption{margin-top:14px;font-size:1rem;font-weight:800;color:inherit}
 .stack>.clinic{margin-top:34px}.clinic>*+*{margin-top:8px}.clinic .actions{margin-top:18px}
@@ -183,3 +183,8 @@ textarea{min-height:128px;resize:vertical}
 .home-stats{margin-top:clamp(48px,6vw,84px)}
 .workshops{background:var(--accent);color:var(--ink)}
 .workshops .ways{margin-top:clamp(40px,5vw,72px)}
+
+.insta.follow{padding-top:clamp(72px,9vw,130px)}
+.ig.profile{height:445px}
+@media (min-width:821px){.home>img{width:118%;max-width:none}}
+@media (max-width:820px){.home>img{height:84%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}}
