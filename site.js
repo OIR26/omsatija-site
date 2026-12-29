@@ -1,6 +1,7 @@
 /* ---------- Change these lines when the details change ---------- */
 const SITE = {
-  email: 'om.satija@gmail.com',   // shown on the site; form enquiries go to NOTIFY in _forms/Code.gs
+  email: 'om.satija@gmail.com',   // shown on the site; form enquiries go to the addresses in _forms/Code.gs
+  physioEmail: 'om@eliteakademy.com',   // shown if the physio form can't send
   formUrl: 'https://script.google.com/macros/s/AKfycbwMF6V3e234uiCF0F4YAFwiZJ18-HtTB-Czz_yVDzeqtXXAxX1Sirym-2Pp8IrvwjUP/exec',   // the web app URL from _forms/Code.gs, ending in /exec
   bookings: {                     // the two booking buttons on the physio page
     eliteAkademy: 'https://vigor.cliniko.com/bookings#location',
@@ -54,8 +55,9 @@ document.querySelectorAll('form[data-form]').forEach(form => {
       console.error(err);
       failed.textContent = 'We couldn\u2019t confirm your message was sent. Your answers are still here, so try again, or email ';
       const a = document.createElement('a');
-      a.href = 'mailto:' + SITE.email;
-      a.textContent = SITE.email;
+      const email = form.dataset.form === 'physio' ? SITE.physioEmail : SITE.email;
+      a.href = 'mailto:' + email;
+      a.textContent = email;
       failed.append(a, '.');
       failed.hidden = false;
       button.disabled = false;

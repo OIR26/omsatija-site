@@ -16,11 +16,12 @@
 */
 
 const NOTIFY = 'om.satija@gmail.com';   // where enquiries arrive
+const NOTIFY_PHYSIO = 'om@eliteakademy.com';   // where physio enquiries arrive
 
 const FORMS = {
   talk:    { label: 'Speaking enquiry', thanks: 'Thanks for asking about a talk or workshop.' },
   gig:     { label: 'Gig enquiry',      thanks: 'Thanks for asking about a gig.' },
-  physio:  { label: 'Physio enquiry',   thanks: 'Thanks for asking about a physio consult.' },
+  physio:  { label: 'Physio enquiry',   thanks: 'Thanks for asking about a physio consult.', to: NOTIFY_PHYSIO },
   message: { label: 'Website message',  thanks: 'Thanks for getting in touch.' }
 };
 
@@ -45,6 +46,7 @@ function handle(data) {
   const email = get('Email');
   if (!form || !get('Name') || !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(email)) return { ok: false };
 
+  const inbox = form.to || NOTIFY;
   const body = fields.map(f => f[0] + ': ' + f[1]).join('\n');
 
   // Save first, so an enquiry is never lost if an email fails.
@@ -62,7 +64,7 @@ function handle(data) {
   if (!overLimit) {
     try {
       MailApp.sendEmail({
-        to: NOTIFY,
+        to: inbox,
         replyTo: email,
         subject: form.label + ' from ' + get('Name').replace(/\s+/g, ' ').slice(0, 80),
         body: body + '\n\nReply to this email to answer them.'
@@ -79,7 +81,7 @@ function handle(data) {
       MailApp.sendEmail({
         to: email,
         name: 'Om Satija',
-        replyTo: NOTIFY,
+        replyTo: inbox,
         subject: 'Thanks, your enquiry has arrived',
         body: 'Hi,\n\n' + form.thanks + ' Your message has arrived and Om will reply to you at this address.\n\n' +
               'If you need to add anything, just reply to this email.\n\n' +
