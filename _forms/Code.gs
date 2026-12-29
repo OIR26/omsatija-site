@@ -18,7 +18,7 @@
 const NOTIFY = 'om.satija@gmail.com';   // where enquiries arrive
 
 const FORMS = {
-  talk:    { label: 'Speaking enquiry', thanks: 'Thanks for asking about a talk.' },
+  talk:    { label: 'Speaking enquiry', thanks: 'Thanks for asking about a talk or workshop.' },
   gig:     { label: 'Gig enquiry',      thanks: 'Thanks for asking about a gig.' },
   physio:  { label: 'Physio enquiry',   thanks: 'Thanks for asking about a physio consult.' },
   message: { label: 'Website message',  thanks: 'Thanks for getting in touch.' }

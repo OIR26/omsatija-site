@@ -173,9 +173,13 @@ textarea{min-height:128px;resize:vertical}
   .grid .w8{grid-column:1/-1}
   .press a{grid-template-columns:1fr auto}.press span{grid-column:1/-1;grid-row:2}
 }
-@media (max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){h1{font-size:min(2.5rem,9.8vw)}h2{font-size:min(2.1rem,8.6vw)}form{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .drawer[open]{animation:none}
   .js .tally path{stroke-dashoffset:0;animation:none!important}
 }
+
+.home-stats{margin-top:clamp(48px,6vw,84px)}
+.workshops{background:var(--accent);color:var(--ink)}
+.workshops .ways{margin-top:clamp(40px,5vw,72px)}
