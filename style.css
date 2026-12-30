@@ -197,3 +197,10 @@ textarea{min-height:128px;resize:vertical}
 .jump{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px}
 .jump .run{margin-left:12px}
 @media (max-width:480px){.jump{display:grid;grid-template-columns:repeat(3,auto);gap:10px}.jump .btn{padding-inline:8px;text-align:center}.jump .run{grid-column:1/-1;justify-self:start;margin:8px 0 0}}
+.drawer .social+.social{margin-top:10px}
+.follow.light .ig{outline:1px solid #d9d9d5}
+/* Top bar stays on screen */
+html{scroll-padding-top:64px}
+.js .top{position:fixed;transition:background-color .15s,color .15s}
+.top.scrolled{padding-block:8px;min-height:64px;background:#000!important;color:#fff}
+.top.top.scrolled::before{display:none}

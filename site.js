@@ -19,6 +19,12 @@ document.querySelectorAll('[data-email]').forEach(a => {
 
 document.querySelectorAll('[data-booking]').forEach(a => { a.href = SITE.bookings[a.dataset.booking]; });
 
+// The top bar stays on screen, and turns solid once the page is scrolled.
+const bar = document.querySelector('.top');
+const setBar = () => bar.classList.toggle('scrolled', scrollY > 40);
+addEventListener('scroll', setBar, { passive: true });
+setBar();
+
 const drawer = document.querySelector('.drawer');
 document.querySelector('.menu-btn').addEventListener('click', () => drawer.showModal());
 drawer.querySelector('.close').addEventListener('click', () => drawer.close());

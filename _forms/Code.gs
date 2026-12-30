@@ -25,7 +25,7 @@ const FORMS = {
   message: { label: 'Website message',  thanks: 'Thanks for getting in touch.' }
 };
 
-const MAX_PER_DAY = 45;   // Gmail allows 100 recipients a day; each enquiry uses two
+const MAX_PER_DAY = 33;   // Gmail allows 100 recipients a day; each enquiry uses up to three
 
 function doPost(e) {
   try {
@@ -65,6 +65,7 @@ function handle(data) {
     try {
       MailApp.sendEmail({
         to: inbox,
+        cc: inbox === NOTIFY ? '' : NOTIFY,   // physio enquiries are copied to the main inbox too
         replyTo: email,
         subject: form.label + ' from ' + get('Name').replace(/\s+/g, ' ').slice(0, 80),
         body: body + '\n\nReply to this email to answer them.'
