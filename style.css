@@ -190,7 +190,12 @@ textarea{min-height:128px;resize:vertical}
 .insta.follow{padding-top:clamp(72px,9vw,130px)}
 .ig.profile{height:445px}
 @media (min-width:821px){.home>img{width:118%;max-width:none}}
-@media (max-width:820px){.home>img{height:84%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}}
+/* Phones: the headline starts below Om's chin, which sits 55.5% down the photo */
+@media (max-width:820px){
+  .band.home{--h:min(128vw,620px);--shift:calc(var(--h)*-.105 + 12px);align-items:flex-start;min-height:0;padding-top:calc(var(--h)*.565 + var(--shift) + 10px)}
+  .home>img{top:var(--shift);bottom:auto;height:var(--h);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+  .band.home::after{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 90px,rgba(0,0,0,0) calc(var(--h)*.42),rgba(0,0,0,.6) calc(var(--h)*.62),rgba(0,0,0,.85) var(--h))}
+}
 .rego{max-width:none;margin-top:clamp(48px,6vw,80px);font-size:.85rem;color:var(--soft)}
 @media (min-width:821px){.band.paint>img{width:130%;max-width:none}}
 @media (max-width:820px){.band.paint .copy{max-width:100%}}
