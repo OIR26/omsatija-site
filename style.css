@@ -107,6 +107,7 @@ figcaption{padding-top:9px;font-size:.93rem;color:#b9b9b4}
 
 .clips{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
 .clips video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#111}
+.clips.portrait{grid-template-columns:repeat(4,1fr)}
 .clips.portrait video,.clips iframe{aspect-ratio:9/16}
 .clips iframe{display:block;width:100%;border:0;background:#111}
 .insta{padding-top:0}
